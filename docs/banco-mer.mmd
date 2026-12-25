@@ -1,0 +1,23 @@
+erDiagram
+    LIVRO {
+        BIGINT id PK
+        BIGINT gutendex_id UK "NOT NULL"
+        VARCHAR titulo "NOT NULL"
+        VARCHAR idioma "NOT NULL"
+        BIGINT downloads "NOT NULL"
+    }
+
+    AUTOR {
+        BIGINT id PK
+        VARCHAR nome "NOT NULL"
+        INTEGER ano_nascimento
+        INTEGER ano_falecimento
+    }
+
+    LIVRO_AUTOR {
+        BIGINT livro_id PK, FK
+        BIGINT autor_id PK, FK
+    }
+
+    LIVRO ||--o{ LIVRO_AUTOR : possui
+    AUTOR ||--o{ LIVRO_AUTOR : escreve

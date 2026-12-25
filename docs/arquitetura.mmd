@@ -1,0 +1,24 @@
+flowchart LR
+    U[Usuário]
+    CLI[CLI - menu e entrada]
+    PRES[Camada de Apresentação]
+    SVC[Services - casos de uso]
+    CLIENT[Cliente HTTP Gutendex]
+    API[API Gutendex]
+    REPO[Repositories - Spring Data JPA]
+    DB[(PostgreSQL)]
+
+    U --> CLI
+    CLI --> PRES
+    PRES -->|comandos e parâmetros| SVC
+    SVC -->|buscar livro por título| CLIENT
+    CLIENT -->|HTTPS / JSON| API
+    API -->|resultados| CLIENT
+    CLIENT -->|DTOs externos| SVC
+    SVC -->|persistir ou consultar| REPO
+    REPO -->|JPA / SQL| DB
+    DB -->|entidades| REPO
+    REPO --> SVC
+    SVC -->|resultado formatado| PRES
+    PRES --> CLI
+    CLI --> U
